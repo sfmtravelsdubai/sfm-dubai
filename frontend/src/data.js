@@ -6,7 +6,10 @@ export const WA = "https://wa.me/971526973378";
 
 // ---- Photos (files in public/images). [file, background-position] ----
 const BA = "/images/burj-al-arab.jpg", AT = "/images/atlantis.jpg", BK = "/images/burj-khalifa.jpg";
-export const HERO = [[BA, "center"], [AT, "center 45%"], [BK, "center 35%"]];
+const DS = "/images/desert-safari.jpg", AD = "/images/abu-dhabi.jpg";
+export const HERO = [[BA, "center"], [DS, "center 60%"], [BK, "center 35%"], [AT, "center 45%"], [AD, "center 55%"]];
+// small label shown on the hero for each slide (same order as HERO)
+export const HERO_LABELS = ["Beaches", "Desert safaris", "Skyline", "Resorts", "Abu Dhabi"];
 // [label, photo, position, package filter]
 export const CATS = [["Skyline", BK, "center 35%", "City"], ["Beaches", BA, "15% center", "Honeymoon"], ["Resorts", AT, "center 40%", "Luxury"]];
 export const AREAS = [
@@ -35,3 +38,6 @@ export const NIGHTS = { "Any nights": [0, 99], "3-4 nights": [3, 4], "5-6 nights
 // ---- Company ----
 export const COMPANY = "SFM Tour and Travels FZ-LLC";
 export const LICENSE = ""; // type your licence number between the quotes
+
+// Prices are ESTIMATES in AED (set per package in main.py). 2400 -> "2,400"
+export const money = (n) => Number(n).toLocaleString("en-US");

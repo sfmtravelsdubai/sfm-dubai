@@ -86,3 +86,7 @@ temp/
 # Docker
 # ==============================
 # Keep Dockerfile and docker-compose.yml tracked
+
+# Google service-account keys (secret!)
+google-service-account*.json
+*service-account*.json

@@ -1,2 +1,4 @@
 fastapi>=0.110
 uvicorn[standard]>=0.29
+PyJWT[crypto]>=2.8
+openpyxl>=3.1
