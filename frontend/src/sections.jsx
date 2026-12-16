@@ -23,7 +23,7 @@ export function ConciergeCare() {
   const t = useT();
   return (
     <section id="care"><div className="wrap">
-      <Head title="Concierge care" sub="From the moment you book until you fly home, we look after the details." />
+      <Head title="Trip support" sub="We stay in touch from the day you book until your flight home." />
       <div className="care">
         {CARE.map(([icon, h, p]) => <div key={h}><Icon name={icon} /><h3>{t(h)}</h3><p>{t(p)}</p></div>)}
       </div>
@@ -36,7 +36,7 @@ export function PartnerHotels() {
   const t = useT();
   return (
     <section id="hotels"><div className="wrap">
-      <Head title="Our partner hotels" sub="We choose hotels with a good location, comfortable rooms and fair prices. Ask us for the exact hotel names for your dates." />
+      <Head title="Where you will stay" sub="We pick hotels for their location, rooms and price. Ask us for the exact hotel names for your dates." />
       <div className="hotels">
         {HOTEL_TIERS.map((h) => (
           <article className="hotel" key={h.name}>
@@ -52,7 +52,10 @@ export function PartnerHotels() {
   );
 }
 
-export function Reviews() {
+// hidden until real reviews are added to REVIEWS in extras.js
+export const Reviews = () => (REVIEWS.length > 0 ? <ReviewsSlider /> : null);
+
+function ReviewsSlider() {
   const t = useT();
   const track = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -74,11 +77,11 @@ export function Reviews() {
   const Chevron = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
   return (
     <section id="reviews" className="areas"><div className="wrap">
-      <Head title="Happy travellers" sub="What our guests say about their Dubai holidays." />
+      <Head title="Reviews" sub="What our guests say about their UAE holidays." />
       <div className="rv-wrap" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} onTouchStart={() => setPaused(true)}>
         <button type="button" className="rv-arrow prev" aria-label={t("Previous")} onClick={() => step(-1)}><Chevron /></button>
-        <div className="rv-track" ref={track} role="region" aria-label={t("Happy travellers")} tabIndex={0}>
+        <div className="rv-track" ref={track} role="region" aria-label={t("Reviews")} tabIndex={0}>
           {REVIEWS.map((r) => (
             <figure className="review" key={r.name}>
               <Stars n={r.rating} />
@@ -103,7 +106,7 @@ export function Faq() {
     mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <section id="faq"><div className="wrap">
-      <Head title="Frequently asked questions" sub="Quick answers before you book. Can't find yours? Message us on WhatsApp." />
+      <Head title="Frequently asked questions" sub="Can't find your question? Message us on WhatsApp." />
       <div className="faq">
         {FAQS.map(([q, a]) => (
           <details key={q} name="faq"><summary>{t(q)}</summary><p>{t(a)}</p></details>

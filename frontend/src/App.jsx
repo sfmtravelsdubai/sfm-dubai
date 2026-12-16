@@ -2,13 +2,17 @@ import { useCallback, useEffect, useState } from "react";
 import AR from "./ar.js";
 import AR2 from "./ar-account.js";
 import AR3 from "./ar-extras.js";
+import AR4 from "./ar-uae.js";
 import { ConciergeCare, PartnerHotels, Reviews, Faq } from "./sections.jsx";
+import { REVIEWS } from "./extras.js";
 import { Ctx, LangCtx, useT } from "./i18n.js";
 import { AuthProvider, useAuth } from "./auth.jsx";
 import { AccountPage, AuthModal, BookModal, NavAccount } from "./account.jsx";
 import AdminPage from "./admin.jsx";
-import { FloatingActions, IndiaBanner, Marquee, ScrollProgress, useReveal } from "./motion.jsx";
-import { WEBSITE, PHONE, PHONE_TEL, WA, HERO, HERO_LABELS, CATS, AREAS, PKG_IMG, SEASONS, TIPS, CHIPS, NIGHTS, COMPANY, LICENSE, money } from "./data.js";
+import { FloatingActions, IndiaBanner, ScrollProgress, useReveal } from "./motion.jsx";
+import { UaeMap } from "./uae.jsx";
+import { Experiences, Places, Seasons, PlanTrip, PhotoCredits, Spotlight } from "./discover.jsx";
+import { WEBSITE, PHONE, PHONE_TEL, WA, HERO, HERO_LABELS, PKG_IMG, CHIPS, NIGHTS, COMPANY, LICENSE, money } from "./data.js";
 import "./styles.css";
 
 // A block with a background photo (src may be missing -> plain colour)
@@ -21,7 +25,7 @@ function Nav({ lang, setLang, forceSolid }) {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("");
-  const links = [["things", "Things to do"], ["packages", "Packages"], ["areas", "Where to go"], ["season", "When to visit"], ["tips", "Travel tips"], ["plan", "Contact"]];
+  const links = [["map", "Emirates"], ["things", "Things to do"], ["packages", "Packages"], ["places", "Places"], ["season", "When to visit"], ["plan", "Contact"]];
   useEffect(() => {
     const f = () => {
       setSolid(window.scrollY > 40);
@@ -35,9 +39,9 @@ function Nav({ lang, setLang, forceSolid }) {
   return (
     <header className={"nav" + (solid || open || forceSolid ? " solid" : "")}>
       <div className="wrap">
-        <a className="logo" href="#top"><img src="/images/logo.jpg" alt="" />SFM <span>Travels</span></a>
+        <a className="logo" href="/#top"><img src="/images/logo.jpg" alt="" />SFM <span>Travels</span></a>
         <nav className={"links" + (open ? " open" : "")} aria-label="Main">
-          {links.map(([id, l]) => <a key={id} href={"#" + id} className={active === id ? "active" : ""} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{t(l)}</a>)}
+          {links.map(([id, l]) => <a key={id} href={"/#" + id} className={active === id ? "active" : ""} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{t(l)}</a>)}
         </nav>
         <div className="navr">
           <div className="langs" role="group" aria-label="Language">
@@ -45,7 +49,7 @@ function Nav({ lang, setLang, forceSolid }) {
               <button key={k} type="button" className="lb" aria-pressed={lang === k} onClick={() => setLang(k)}>{n}</button>)}
           </div>
           <NavAccount />
-          <a className="btn sm" href="#plan">{t("Plan my trip")}</a>
+          <a className="btn sm" href="/#plan">{t("Plan my trip")}</a>
           <button className="burger" aria-label={t("Menu")} aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>
         </div>
       </div>
@@ -53,21 +57,19 @@ function Nav({ lang, setLang, forceSolid }) {
   );
 }
 
-function Hero({ f, setF }) {
+const SLIDE_MS = 7000;
+
+function Hero() {
   const t = useT();
   const [i, setI] = useState(0);
   const [vid, setVid] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((x) => (x + 1) % HERO.length), 7000);
-    return () => clearInterval(id);
-  }, []);
-  const sel = (label, key, opts, show = (o) => o) => (
-    <div><label>{t(label)}</label>
-      <select value={f[key]} onChange={(e) => setF({ ...f, [key]: e.target.value })}>
-        {opts.map((o) => <option key={o} value={o}>{t(show(o))}</option>)}
-      </select></div>
-  );
+    if (still || paused) return;
+    const id = setTimeout(() => setI((x) => (x + 1) % HERO.length), SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [i, paused, still]);
   return (
     <div className="hero" id="top">
       <div className="slides" aria-hidden="true">
@@ -78,34 +80,23 @@ function Hero({ f, setF }) {
         <source src="/media/hero.mp4" type="video/mp4" />
       </video>
       <div className="wrap">
-        <span className="kicker" key={i}>{t(HERO_LABELS[i])}</span>
-        <h1>{t("Discover Dubai with SFM Travels")}</h1>
-        <p>{t("Desert safaris, skyline views, souks and beaches. Tailor-made holiday packages from SFM Travels, with hotels, transfers and tours all booked for you.")}</p>
-        <form className="search" onSubmit={(e) => { e.preventDefault(); document.getElementById("packages").scrollIntoView({ behavior: "smooth" }); }}>
-          {sel("Trip type", "cat", CHIPS, (o) => (o === "All" ? "Any trip" : o))}
-          {sel("Nights", "nights", Object.keys(NIGHTS))}
-          <button className="btn" type="submit" style={{ alignSelf: "end" }}>{t("Find packages")}</button>
-        </form>
+        <h1>{t("Holidays across the UAE")}</h1>
+        <p>{t("Abu Dhabi, Dubai, Sharjah, Ras Al Khaimah, Fujairah and the rest of the seven emirates. We book your hotel, transfers and tours as one package.")}</p>
+        <div className="hero-cta">
+          <a className="btn" href="#map">{t("Explore the emirates")}</a>
+          <a className="btn ghost" href="#plan">{t("Plan my trip")}</a>
+        </div>
       </div>
-      <div className="dots" role="group" aria-label={t("Slides")}>
-        {HERO.map((_, k) => <button key={k} type="button" className={k === i ? "on" : ""} aria-label={`${t("Slide")} ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />)}
+      {/* slide strip: place names with a bar that fills while each photo is shown */}
+      <div className="strip" role="group" aria-label={t("Slides")} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        {HERO.map((_, k) =>
+          <button key={k} type="button" className={k === i ? "on" : ""} aria-current={k === i} onClick={() => setI(k)}>
+            <span>{t(HERO_LABELS[k])}</span>
+            <i style={k === i && !paused && !still ? { animationDuration: `${SLIDE_MS}ms` } : undefined} />
+          </button>)}
       </div>
+      <a className="scroll-cue" href="#map" aria-label={t("Scroll down")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></a>
     </div>
-  );
-}
-
-function Things({ setF, f }) {
-  const t = useT();
-  return (
-    <section id="things"><div className="wrap">
-      <div className="head"><div><h2>{t("Things to do in Dubai")}</h2><p>{t("Pick what you love and we will build the trip around it.")}</p></div></div>
-      <div className="cats">
-        {CATS.map(([name, src, pos, cat]) =>
-          <Photo key={name} as="a" href="#packages" className="cat" src={src} pos={pos} onClick={() => setF({ ...f, cat })}>
-            <span>{t(name)}</span>
-          </Photo>)}
-      </div>
-    </div></section>
   );
 }
 
@@ -141,28 +132,6 @@ function Packages({ f, setF, pickPackage, onBook }) {
   );
 }
 
-function Areas() {
-  const t = useT();
-  return (
-    <section id="areas"><div className="wrap">
-      <div className="head"><div><h2>{t("Where to go")}</h2><p>{t("Dubai is a city of very different neighbourhoods. We help you choose where to stay.")}</p></div></div>
-      <div className="area-grid">
-        {AREAS.map(([n, d, src, pos]) => <Photo key={n} className="area" src={src} pos={pos}><h3>{t(n)}</h3><p>{t(d)}</p></Photo>)}
-      </div>
-    </div></section>
-  );
-}
-
-function Cards({ id, title, sub, items, soft }) {
-  const t = useT();
-  return (
-    <section id={id} className={soft ? "areas" : ""}><div className="wrap">
-      <div className="head"><div><h2>{t(title)}</h2>{sub && <p>{t(sub)}</p>}</div></div>
-      <div className="season">{items.map(([h, p]) => <div key={h}><h3>{t(h)}</h3><p>{t(p)}</p></div>)}</div>
-    </div></section>
-  );
-}
-
 function Plan({ interest, setInterest, lang, names }) {
   const t = useT();
   const { user } = useAuth();
@@ -186,7 +155,7 @@ function Plan({ interest, setInterest, lang, names }) {
       form.reset(); setInterest(""); setState("ok");
     } catch (e) { setState(e.message === "429" ? "limit" : "err"); }
   }
-  const wa = `${WA}?text=${encodeURIComponent(t("Hello SFM Travels, I would like to plan a Dubai trip."))}`;
+  const wa = `${WA}?text=${encodeURIComponent(t("Hello SFM Travels, I would like to plan a UAE trip."))}`;
   return (
     <section id="plan" className="plan"><div className="wrap cols">
       <div><h2>{t("Tell us about your trip")}</h2>
@@ -215,23 +184,50 @@ function Plan({ interest, setInterest, lang, names }) {
   );
 }
 
+function NotFound() {
+  const t = useT();
+  useEffect(() => {
+    const m = document.createElement("meta");
+    m.name = "robots"; m.content = "noindex";
+    document.head.appendChild(m);
+    return () => m.remove();
+  }, []);
+  return (
+    <section className="nf"><div className="wrap">
+      <p className="nf-code">404</p>
+      <h1>{t("This page does not exist")}</h1>
+      <p>{t("The link may be old or mistyped. Try one of these instead.")}</p>
+      <div className="nf-actions">
+        <a className="btn" href="/">{t("Go to the home page")}</a>
+        <a className="btn alt" href="/#packages">{t("See packages")}</a>
+        <a className="btn alt" href={WA} target="_blank" rel="noreferrer">{t("Ask us on WhatsApp")}</a>
+      </div>
+      <ul className="nf-links">
+        {[["map", "Explore the emirates"], ["faq", "Frequently asked questions"], ["plan", "Contact"]].map(([id, l]) =>
+          <li key={id}><a href={"/#" + id}>{t(l)}</a></li>)}
+      </ul>
+    </div></section>
+  );
+}
+
 function Footer() {
   const t = useT();
   return (
     <footer><div className="wrap">
       <div className="cols">
-        <div><img className="flogo" src="/images/logo.jpg" alt="SFM Travels" /><h4>SFM Travels</h4>{t("Holiday packages and tours for Dubai and the UAE.")}</div>
-        <div><h4>{t("Explore")}</h4><a href="#things">{t("Things to do")}</a><a href="#packages">{t("Packages")}</a><a href="#areas">{t("Where to go")}</a><a href="#care">{t("Concierge care")}</a><a href="#hotels">{t("Our partner hotels")}</a><a href="#reviews">{t("Reviews")}</a><a href="#faq">{t("FAQ")}</a></div>
-        <div><h4>{t("Services")}</h4><a href="#plan">{t("Hotels")}</a><a href="#plan">{t("Tours")}</a></div>
+        <div><img className="flogo" src="/images/logo.jpg" alt="SFM Travels" /><h4>SFM Travels</h4>{t("Holiday packages and tours across the UAE.")}</div>
+        <div><h4>{t("Explore")}</h4><a href="/#things">{t("Things to do")}</a><a href="/#packages">{t("Packages")}</a><a href="/#map">{t("Emirates")}</a><a href="/#places">{t("Places")}</a><a href="/#care">{t("Trip support")}</a><a href="/#hotels">{t("Hotels")}</a>{REVIEWS.length > 0 && <a href="/#reviews">{t("Reviews")}</a>}<a href="/#faq">{t("FAQ")}</a></div>
+        <div><h4>{t("Services")}</h4><a href="/#plan">{t("Hotels")}</a><a href="/#plan">{t("Tours")}</a><a href="/#plan">{t("Transfers")}</a></div>
         <div><h4>{t("Contact")}</h4><a href={PHONE_TEL} dir="ltr" style={{ unicodeBidi: "isolate" }}>{PHONE}</a>
           <a href={WA} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>
           <a href={WEBSITE} target="_blank" rel="noreferrer">www.sfmtravels.co.in</a>
-          <a href="#admin">{t("Admin login")}</a></div>
+          <a href="/#admin">{t("Admin login")}</a></div>
       </div>
       <div className="copy">
         <div>{t("© 2026 SFM Travels. All rights reserved.")}</div>
         <div>{t(COMPANY)}{LICENSE && <> · {t("Trade licence no.")}: <span dir="ltr">{LICENSE}</span></>}</div>
       </div>
+      <PhotoCredits />
     </div></footer>
   );
 }
@@ -251,7 +247,9 @@ function Site({ lang, setLang }) {
     return () => window.removeEventListener("hashchange", h);
   }, []);
   // "#account" = customer page, "#admin" = owner panel; every other hash is a section of the home page
-  const view = hash === "#account" ? "account" : hash === "#admin" ? "admin" : "home";
+  // Any path other than "/" (e.g. /old-page) shows the 404 page. The server sends it with status 404 (dist/404.html).
+  const badPath = !/^\/(index\.html)?$/.test(window.location.pathname);
+  const view = hash === "#account" ? "account" : hash === "#admin" ? "admin" : badPath ? "404" : "home";
   useEffect(() => {
     if (view !== "home") window.scrollTo(0, 0);
     else if (hash.length > 1) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
@@ -266,21 +264,29 @@ function Site({ lang, setLang }) {
     <>
       <ScrollProgress />
       <Nav lang={lang} setLang={setLang} forceSolid={view !== "home"} />
-      {view === "admin" ? (
+      {view === "404" ? (
+        <main><NotFound /></main>
+      ) : view === "admin" ? (
         <main><AdminPage /></main>
       ) : view === "account" ? (
         <main><AccountPage flash={flash} clearFlash={() => setFlash("")} /></main>
       ) : (
         <main>
-          <Hero f={f} setF={setF} />
-          <Marquee />
-          <Things f={f} setF={setF} />
+          <Hero />
+          <UaeMap />
+          <Experiences f={f} setF={setF} />
+          <Spotlight img="/images/uae/liwa.jpg" place="Liwa, Abu Dhabi" title="Sleep on the edge of the Empty Quarter"
+            text="Desert camps among some of the tallest dunes in the region, with Moreeb Dune close by."
+            cta="See desert trips" onCta={() => setF({ ...f, cat: "Desert" })} href="#packages" />
           <Packages f={f} setF={setF} pickPackage={setInterest} onBook={startBooking} />
+          <Places />
+          <Spotlight img="/images/uae/hatta.jpg" place="Hatta, Dubai" title="Mountains, an hour and a half from the city"
+            text="Kayak on Hatta Dam, ride the mountain bike trails and walk through the heritage village."
+            cta="Plan a mountain trip" href="#plan" />
+          <Seasons />
           <ConciergeCare />
-          <Areas />
           <PartnerHotels />
-          <Cards id="season" soft title="When to visit" sub="The best weather runs from November to March." items={SEASONS} />
-          <Cards id="tips" title="Travel tips" sub="Practical advice before you fly." items={TIPS} />
+          <PlanTrip />
           <Reviews />
           <Faq />
           <IndiaBanner />
@@ -302,10 +308,10 @@ export default function App() {
   });
   useEffect(() => {
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = lang === "ar" ? "SFM Travels – باقات عطلات دبي" : "SFM Travels – Dubai Holiday Packages";
+    document.title = lang === "ar" ? "SFM Travels – باقات عطلات الإمارات" : "SFM Travels – UAE Holiday Packages";
     try { localStorage.setItem("sfm-lang", lang); } catch {}
   }, [lang]);
-  const t = (s) => (lang === "ar" && (AR2[s] || AR3[s] || AR[s])) || s;
+  const t = (s) => (lang === "ar" && (AR4[s] || AR2[s] || AR3[s] || AR[s])) || s;
   return (
     <Ctx.Provider value={t}>
       <LangCtx.Provider value={lang}>

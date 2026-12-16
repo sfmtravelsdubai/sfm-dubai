@@ -1087,6 +1087,12 @@ PACKAGES = [
          desc="Sheikh Zayed Grand Mosque, Louvre Abu Dhabi, Ferrari World, plus 3 nights in Dubai."),
     dict(id=6, price=9500, tag="Luxury", name="Palm & Skyline Luxury", nights=7, category="Luxury", img="luxury",
          desc="5-star Palm Jumeirah resort, helicopter tour, private desert dinner, chauffeur transfers."),
+    dict(id=7, price=2600, tag="Mountains", name="Ras Al Khaimah Escape", nights=4, category="Nature", img="rak",
+         desc="Jebel Jais mountain drive and zipline, Al Marjan Island beach resort, Dhayah Fort, airport transfers."),
+    dict(id=8, price=2500, tag="East coast", name="Fujairah Beach Break", nights=4, category="Nature", img="fujairah",
+         desc="Beach resort near Dibba, snorkelling at Snoopy Island, Fujairah Fort, Al Bidyah Mosque."),
+    dict(id=9, price=4800, tag="All seven", name="Seven Emirates Tour", nights=7, category="City", img="sharjah",
+         desc="Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah with a private driver."),
 ]
 
 

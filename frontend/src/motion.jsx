@@ -5,7 +5,7 @@ import { WA, WEBSITE } from "./data.js";
 const reduced = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- fade-up on scroll: marks matching elements with .rv, adds .in when they enter the screen ---- */
-const REVEAL = ["section .head", ".cat", ".pkg", ".area", ".care > div", ".hotel", ".season > *", ".rv-wrap", ".faq details", ".india-card", ".plan .wrap > *"].join(",");
+const REVEAL = ["section .head", ".rail li", ".bento li", ".seasons article", ".tips li", ".pkg", ".area", ".care > div", ".hotel", ".season > *", ".rv-wrap", ".faq details", ".india-card", ".plan .wrap > *"].join(",");
 export function useReveal(active) {
   useEffect(() => {
     if (!active || reduced() || !("IntersectionObserver" in window)) return;   // content stays visible without it
@@ -45,19 +45,6 @@ export function ScrollProgress() {
   return <div className="progress" aria-hidden="true"><i ref={ref} /></div>;
 }
 
-/* ---- scrolling ribbon of famous places ---- */
-const SPOTS = ["Burj Khalifa", "Desert Safari", "Dhow Cruise", "Palm Jumeirah", "Dubai Mall", "Museum of the Future", "Global Village",
-  "Sheikh Zayed Grand Mosque", "Louvre Abu Dhabi", "Dubai Marina", "Gold Souk", "Hatta"];
-export function Marquee() {
-  const t = useT();
-  const items = SPOTS.map((s) => t(s));
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="track">{[...items, ...items].map((s, k) => <span key={k}>{s}</span>)}</div>
-    </div>
-  );
-}
-
 /* ---- floating WhatsApp + back to top ---- */
 export function FloatingActions() {
   const t = useT();
@@ -68,7 +55,7 @@ export function FloatingActions() {
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  const href = `${WA}?text=${encodeURIComponent(t("Hello SFM Travels, I would like to plan a Dubai trip."))}`;
+  const href = `${WA}?text=${encodeURIComponent(t("Hello SFM Travels, I would like to plan a UAE trip."))}`;
   return (
     <div className="fab-wrap">
       <button type="button" className={"fab fab-top" + (top ? " show" : "")} aria-label={t("Back to top")} tabIndex={top ? 0 : -1}
