@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useT, useLang } from "./i18n.js";
 import { api, loadGoogle, useAuth } from "./auth.jsx";
 import { money } from "./data.js";
+import { PasswordInput } from "./password.jsx";
 
 const STATUS = { requested: "Requested", confirmed: "Confirmed", completed: "Completed", cancelled: "Cancelled" };
 
@@ -122,7 +123,7 @@ function AuthDialog({ initial }) {
             <div><label htmlFor="a-email">{t("Email")}</label><input id="a-email" name="email" type="email" required autoComplete="email" autoFocus={!signup} /></div>
             {signup && <div><label htmlFor="a-phone">{t("Phone / WhatsApp")} ({t("optional")})</label><input id="a-phone" name="phone" type="tel" maxLength={30} autoComplete="tel" dir="ltr" /></div>}
             <div><label htmlFor="a-pw">{t("Password")}</label>
-              <input id="a-pw" name="password" type="password" required minLength={signup ? 8 : 1} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} />
+              <PasswordInput id="a-pw" name="password" required minLength={signup ? 8 : 1} maxLength={128} autoComplete={signup ? "new-password" : "current-password"} />
               {signup && <small className="hint">{t("At least 8 characters.")}</small>}</div>
             {err && <p className="autherr" role="alert">{t(err)}</p>}
             <button className="btn" type="submit" disabled={busy}>{t(busy ? "Please wait…" : signup ? "Create account" : "Log in")}</button>

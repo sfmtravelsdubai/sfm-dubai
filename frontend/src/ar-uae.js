@@ -16,12 +16,17 @@ export default {
   "Transfers": "التنقلات",
   "Reviews": "التقييمات",
 
+  // light/dark button
+  "Switch to dark mode": "التبديل إلى الوضع الداكن",
+  "Switch to light mode": "التبديل إلى الوضع الفاتح",
+
   // 404 page
-  "This page does not exist": "هذه الصفحة غير موجودة",
-  "The link may be old or mistyped. Try one of these instead.": "ربما يكون الرابط قديماً أو مكتوباً بشكل خاطئ. جرّب أحد هذه الروابط.",
+  "Error 404": "خطأ 404",
+  "Page not found": "الصفحة غير موجودة",
+  "There is no page at this address. The link may be old, or the address may have a typo.":
+    "لا توجد صفحة على هذا العنوان. ربما يكون الرابط قديماً أو العنوان مكتوباً بشكل خاطئ.",
   "Go to the home page": "الذهاب إلى الصفحة الرئيسية",
   "See packages": "عرض الباقات",
-  "Ask us on WhatsApp": "اسألنا عبر واتساب",
 
   // hero labels, tiles, filters
   "Dubai": "دبي",

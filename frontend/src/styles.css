@@ -3,8 +3,7 @@
 --green:#3d7aa8;--green-ink:#2f6084;--green-soft:#edf3f8;--red:#e5484d;--red-ink:#c7373c;--night:#111113;--night-2:#0a0a0b;--line-dark:#2a2a2e;
 --gold:var(--green);--teal:var(--green);--coral:var(--red);--sand:#fff;--radius:12px;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c0d;--card:#161618;--ink:#f4f4f5;--muted:#a1a1aa;--soft:#121214;--line:#2a2a2e;--green:#7aa7c9;--green-ink:#a9c7de;--green-soft:#17222b;--red:#f06368}}
-:root[data-theme="dark"]{--bg:#0c0c0d;--card:#161618;--ink:#f4f4f5;--muted:#a1a1aa;--soft:#121214;--line:#2a2a2e;--green:#7aa7c9;--green-ink:#a9c7de;--green-soft:#17222b;--red:#f06368}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c0c0d;--card:#161618;--ink:#f4f4f5;--muted:#a1a1aa;--soft:#121214;--line:#2a2a2e;--green:#7aa7c9;--green-ink:#a9c7de;--green-soft:#17222b;--red:#f06368}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
@@ -107,7 +106,7 @@ header.nav:not(.solid) .logo{color:#fff}
 .nav .lb{color:inherit;border-color:currentColor;opacity:.9}
 .nav .lb[aria-pressed="true"]{background:var(--gold);color:var(--night);border-color:var(--gold);opacity:1}
 .btn.sm{padding:9px 20px;font-size:15px}
-.burger{display:none;background:none;border:0;padding:8px;cursor:pointer;flex-direction:column;gap:5px}
+.burger{display:none;background:none;color:inherit;border:0;padding:8px;cursor:pointer;flex-direction:column;gap:5px}
 .burger span{display:block;width:24px;height:2px;background:currentColor}
 .hero{padding-top:90px;background:var(--night)}
 .slides,.hv{position:absolute;inset:0}
@@ -295,11 +294,11 @@ form.authform .btn.sm{width:auto}
 .st-confirmed{background:#dff3ee;color:#0b6b55}
 .st-completed{background:#f1f1f3;color:#3f3f46}
 .st-cancelled{background:#f6e0da;color:#9a2f12}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .flash{background:#1b2a36;color:#c9dbe9;border-color:#3a5568}
-  :root:not([data-theme="light"]) .st-requested{background:#4a3710;color:#ffd98a}
-  :root:not([data-theme="light"]) .st-confirmed{background:#0f3d33;color:#9fe3cf}
-  :root:not([data-theme="light"]) .st-completed{background:#27272a;color:#d4d4d8}
-  :root:not([data-theme="light"]) .st-cancelled{background:#4a2218;color:#ffb8a3}}
+:root[data-theme="dark"] .flash{background:#1b2a36;color:#c9dbe9;border-color:#3a5568}
+:root[data-theme="dark"] .st-requested{background:#4a3710;color:#ffd98a}
+:root[data-theme="dark"] .st-confirmed{background:#0f3d33;color:#9fe3cf}
+:root[data-theme="dark"] .st-completed{background:#27272a;color:#d4d4d8}
+:root[data-theme="dark"] .st-cancelled{background:#4a2218;color:#ffb8a3}
 @media (max-width:820px){.acct-grid{grid-template-columns:1fr}}
 .pkg .foot .btn.sm{padding:8px 18px}
 
@@ -402,9 +401,9 @@ select.st{width:auto;border:0;border-radius:99px;padding:6px 12px;font-weight:70
 .sheetbar .btn{background:#fff;color:#2f6084;border-color:#bfd3e3}
 .tbl td small.chip{display:inline-block;margin-top:6px;background:#fff1d6;color:#8a5a00;border-radius:99px;padding:2px 10px;font-weight:700}
 .tbl td.notes b{display:block;color:var(--ink)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheetbar.on{background:#1b2a36;color:#c9dbe9;border-color:#3a5568}
-  :root:not([data-theme="light"]) .sheetbar.off{background:#4a3710;color:#ffd98a;border-color:#8a6a1d}
-  :root:not([data-theme="light"]) .tbl td small.chip{background:#4a3710;color:#ffd98a}}
+:root[data-theme="dark"] .sheetbar.on{background:#1b2a36;color:#c9dbe9;border-color:#3a5568}
+:root[data-theme="dark"] .sheetbar.off{background:#4a3710;color:#ffd98a;border-color:#8a6a1d}
+:root[data-theme="dark"] .tbl td small.chip{background:#4a3710;color:#ffd98a}
 
 /* ================= Motion & polish ================= */
 
@@ -648,16 +647,6 @@ html[dir=rtl] .pin text{font-family:Cairo,Inter,sans-serif}
 @media(max-width:900px){.uae{grid-template-columns:1fr}.uae-card{position:static}}
 @media(prefers-reduced-motion:reduce){.uae-media img{animation:none}}
 
-/* ================= 404 page ================= */
-.nf{min-height:72vh;display:flex;align-items:center;padding:140px 0 80px;text-align:center}
-.nf .wrap{max-width:640px}
-.nf-code{margin:0 0 6px;font:700 clamp(72px,14vw,128px)/1 Inter,system-ui,sans-serif;letter-spacing:-.05em;color:var(--green)}
-.nf h1{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
-.nf p{color:var(--muted);margin:0}
-.nf-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 22px}
-.nf-links{list-style:none;padding:0;margin:0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px}
-.nf-links a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-
 /* ================= Editorial layout: left-aligned headings with a rule, tall photo cards in a sideways row,
    photo grid for places, photo cards for seasons, icon row for trip planning. Text always sits upright. ================= */
 .head{flex-direction:row;align-items:flex-end;justify-content:space-between;text-align:start;gap:16px 24px;
@@ -818,3 +807,39 @@ html[dir=rtl] .pin text{font-family:Cairo,Inter,sans-serif}
 .pin circle{r:9px}.pin.on circle{r:12px}
 @media(max-width:700px){.pin text{font-size:30px;stroke-width:8px}.pin.on text{font-size:31px}.pin circle{r:11px}.pin.on circle{r:14px}}
 .uae-map{direction:ltr} /* label anchors are placed for left-to-right; Arabic text still shapes correctly */
+
+/* ================= 404 page: the empty road at Liwa ================= */
+.nf{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;color:#fff;
+  background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url("/images/uae/liwa.jpg") center/cover no-repeat,var(--night)}
+.nf .wrap{width:100%}
+.nf h1{font-size:clamp(38px,6vw,72px);line-height:1.05;letter-spacing:-.03em}
+.nf p{max-width:480px;margin:16px 0 0;font-size:18px}
+.nf .nf-code{margin:0 0 10px;font-size:16px;font-weight:600}
+.nf-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* ================= Light/dark button ================= */
+.theme-btn{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}
+.theme-btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.theme-btn svg,.pw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* phones: only the language you can switch to, so the menu button stays on screen */
+@media(max-width:560px){
+  .navr{gap:6px}
+  .nav .lb[aria-pressed="true"]{display:none}
+}
+@media(max-width:380px){
+  .nav .logo{font-size:0} /* logo image only; the name stays readable to screen readers */
+  header.nav .wrap{padding-inline:12px;gap:6px}
+  .navr{gap:2px}
+}
+
+/* dark: the accent gets lighter, so text on it turns dark; the India banner keeps its deep blue */
+:root[data-theme="dark"] :is(.lb[aria-pressed="true"],.avatar,.rev-av,.uae-list button[aria-selected="true"]){color:var(--night)}
+:root[data-theme="dark"] .india-card{background:#2f6084}
+:root[data-theme="dark"] .india-card .btn{color:#2f6084}
+
+/* ================= Show/hide password ================= */
+.pw{position:relative}
+.pw input{padding-inline-end:46px}
+.pw input::-ms-reveal{display:none} /* Edge draws its own eye */
+.pw button{position:absolute;inset-block:0;inset-inline-end:0;width:44px;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+.pw button:hover{color:var(--ink)}

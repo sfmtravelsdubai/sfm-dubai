@@ -80,6 +80,8 @@ export default {
   "Save and continue": "حفظ ومتابعة",
   "Skip for now": "تخطَّ الآن",
   "You log in with your phone number.": "تسجل الدخول برقم هاتفك.",
+  "Show password": "إظهار كلمة المرور",
+  "Hide password": "إخفاء كلمة المرور",
   // messages that come from the server
   "Enter your phone number with the country code, for example +971 50 123 4567.": "أدخل رقم هاتفك مع رمز الدولة، مثل 971 50 123 4567+.",
   "That code is incorrect or has expired.": "الرمز غير صحيح أو منتهي الصلاحية.",

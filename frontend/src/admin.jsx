@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "./auth.jsx";
 import { money } from "./data.js";
+import { PasswordInput } from "./password.jsx";
 
 // Owner-only page at /#admin. English only. Not linked from the public site.
 const STATUSES = ["requested", "confirmed", "completed", "cancelled"];
@@ -113,7 +114,7 @@ export default function AdminPage() {
           <img className="auth-logo" src="/images/logo.jpg" alt="SFM Travels" />
           <h2>Admin sign in</h2>
           <form className="authform" onSubmit={login}>
-            <div><label htmlFor="adm">Admin token</label><input id="adm" name="token" type="password" required autoComplete="current-password" autoFocus /></div>
+            <div><label htmlFor="adm">Admin token</label><PasswordInput id="adm" name="token" required autoComplete="current-password" autoFocus /></div>
             {err && <p className="autherr" role="alert">{err}</p>}
             <button className="btn" type="submit" disabled={busy}>{busy ? "Please wait…" : "Sign in"}</button>
           </form>
@@ -140,9 +141,9 @@ export default function AdminPage() {
             ? "You are still using the key from your .env file. Once you save a new password here, it replaces that key."
             : "Choose a new password of at least 10 characters. Other devices will be signed out."}</p>
           <form className="authform" onSubmit={changePw}>
-            <div><label htmlFor="pw-cur">Current password</label><input id="pw-cur" name="current" type="password" required autoComplete="current-password" /></div>
-            <div><label htmlFor="pw-new">New password</label><input id="pw-new" name="new" type="password" required minLength={10} autoComplete="new-password" /></div>
-            <div><label htmlFor="pw-new2">Confirm new password</label><input id="pw-new2" name="confirm" type="password" required minLength={10} autoComplete="new-password" /></div>
+            <div><label htmlFor="pw-cur">Current password</label><PasswordInput id="pw-cur" name="current" required autoComplete="current-password" /></div>
+            <div><label htmlFor="pw-new">New password</label><PasswordInput id="pw-new" name="new" required minLength={10} autoComplete="new-password" /></div>
+            <div><label htmlFor="pw-new2">Confirm new password</label><PasswordInput id="pw-new2" name="confirm" required minLength={10} autoComplete="new-password" /></div>
             {pwErr && <p className="autherr" role="alert">{pwErr}</p>}
             <div><button className="btn sm" type="submit" disabled={busy}>Save new password</button>{" "}
               <button type="button" className="linkbtn" onClick={() => setShowPw(false)}>Cancel</button></div>

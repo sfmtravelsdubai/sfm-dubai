@@ -13,6 +13,7 @@ import { FloatingActions, IndiaBanner, ScrollProgress, useReveal } from "./motio
 import { UaeMap } from "./uae.jsx";
 import { Experiences, Places, Seasons, PlanTrip, PhotoCredits, Spotlight } from "./discover.jsx";
 import { WEBSITE, PHONE, PHONE_TEL, WA, HERO, HERO_LABELS, PKG_IMG, CHIPS, NIGHTS, COMPANY, LICENSE, money } from "./data.js";
+import { ThemeToggle } from "./theme.jsx";
 import "./styles.css";
 
 // A block with a background photo (src may be missing -> plain colour)
@@ -48,6 +49,7 @@ function Nav({ lang, setLang, forceSolid }) {
             {[["en", "English"], ["ar", "العربية"]].map(([k, n]) =>
               <button key={k} type="button" className="lb" aria-pressed={lang === k} onClick={() => setLang(k)}>{n}</button>)}
           </div>
+          <ThemeToggle />
           <NavAccount />
           <a className="btn sm" href="/#plan">{t("Plan my trip")}</a>
           <button className="burger" aria-label={t("Menu")} aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>
@@ -194,18 +196,13 @@ function NotFound() {
   }, []);
   return (
     <section className="nf"><div className="wrap">
-      <p className="nf-code">404</p>
-      <h1>{t("This page does not exist")}</h1>
-      <p>{t("The link may be old or mistyped. Try one of these instead.")}</p>
+      <p className="nf-code">{t("Error 404")}</p>
+      <h1>{t("Page not found")}</h1>
+      <p>{t("There is no page at this address. The link may be old, or the address may have a typo.")}</p>
       <div className="nf-actions">
         <a className="btn" href="/">{t("Go to the home page")}</a>
-        <a className="btn alt" href="/#packages">{t("See packages")}</a>
-        <a className="btn alt" href={WA} target="_blank" rel="noreferrer">{t("Ask us on WhatsApp")}</a>
+        <a className="btn ghost" href="/#packages">{t("See packages")}</a>
       </div>
-      <ul className="nf-links">
-        {[["map", "Explore the emirates"], ["faq", "Frequently asked questions"], ["plan", "Contact"]].map(([id, l]) =>
-          <li key={id}><a href={"/#" + id}>{t(l)}</a></li>)}
-      </ul>
     </div></section>
   );
 }
@@ -255,6 +252,12 @@ function Site({ lang, setLang }) {
     else if (hash.length > 1) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
   }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const ar = lang === "ar";
+    document.title = view === "404" ? (ar ? "الصفحة غير موجودة – SFM Travels" : "Page not found – SFM Travels")
+      : ar ? "SFM Travels – باقات عطلات الإمارات" : "SFM Travels – UAE Holiday Packages";
+  }, [view, lang]);
+
   useReveal(view === "home");
   const closeBooking = useCallback(() => setBooking(null), []);
   const startBooking = (p) => { if (user) setBooking(p); else openAuth("signup", () => setBooking(p)); };
@@ -263,7 +266,7 @@ function Site({ lang, setLang }) {
   return (
     <>
       <ScrollProgress />
-      <Nav lang={lang} setLang={setLang} forceSolid={view !== "home"} />
+      <Nav lang={lang} setLang={setLang} forceSolid={view !== "home" && view !== "404"} />
       {view === "404" ? (
         <main><NotFound /></main>
       ) : view === "admin" ? (
@@ -308,7 +311,6 @@ export default function App() {
   });
   useEffect(() => {
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = lang === "ar" ? "SFM Travels – باقات عطلات الإمارات" : "SFM Travels – UAE Holiday Packages";
     try { localStorage.setItem("sfm-lang", lang); } catch {}
   }, [lang]);
   const t = (s) => (lang === "ar" && (AR4[s] || AR2[s] || AR3[s] || AR[s])) || s;
