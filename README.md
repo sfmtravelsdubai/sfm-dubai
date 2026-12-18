@@ -6,7 +6,7 @@ React front end (Vite) served by a FastAPI back end. The built site is already i
     uvicorn main:app --reload     # open http://127.0.0.1:8000  (settings are read from the .env file)
 
 ## What is where
-- Contact: phone +971 52 697 3378 (call, WhatsApp) and https://www.sfmtravels.co.in/ — set in `frontend/src/data.js`.
+- Contact: phone +971 52 697 3378 (call, WhatsApp), Instagram https://www.instagram.com/official_sfm_travel/ and https://www.sfmtravels.co.in/ — set in `frontend/src/data.js`.
 - Photos: `frontend/public/images/` (burj-al-arab.jpg, atlantis.jpg, burj-khalifa.jpg), assigned to tiles in `frontend/src/data.js`.
 - Hero background: crossfading photos. For an HD video, save it as `frontend/public/media/hero.mp4`; it plays over the photos.
 - Packages and **estimated prices**: `PACKAGES` in `main.py`. Each package's `price=` is its *regular-season* rate in AED per adult, excluding flights (placeholder estimates: change them to your real rates).
@@ -88,4 +88,4 @@ How it behaves: the tab `Enquiries` and its header row are created automatically
 
 ## Motion and interactivity
 
-The home page has: a 5-photo hero slideshow with a label that follows each slide and clickable dots (`HERO` and `HERO_LABELS` in `frontend/src/data.js`; you can also drop an HD video at `frontend/public/media/hero.mp4`), a scrolling ribbon of famous places (`SPOTS` in `frontend/src/motion.jsx`), cards that fade in as you scroll, photo zoom and lift on hover, a reviews slider with arrows and gentle autoplay, a floating WhatsApp button with a ready-made message, back-to-top, a thin scroll-progress bar, a navbar that highlights the section you are reading, and a banner linking to the India website (`IndiaBanner` in `motion.jsx`). All motion switches off automatically for visitors who set "reduce motion" on their device.
+The home page has: a 5-photo hero slideshow with a label that follows each slide and clickable dots (`HERO` and `HERO_LABELS` in `frontend/src/data.js`; you can also drop an HD video at `frontend/public/media/hero.mp4`), a scrolling ribbon of famous places (`SPOTS` in `frontend/src/motion.jsx`), cards that fade in as you scroll, photo zoom and lift on hover, a reviews slider with arrows and gentle autoplay, floating Instagram and WhatsApp buttons (WhatsApp opens with a ready-made message), back-to-top, a thin scroll-progress bar, a navbar that highlights the section you are reading, and a banner linking to the India website (`IndiaBanner` in `motion.jsx`). All motion switches off automatically for visitors who set "reduce motion" on their device.

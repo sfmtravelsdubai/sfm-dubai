@@ -3,6 +3,8 @@ export const WEBSITE = "https://www.sfmtravels.co.in/";
 export const PHONE = "+971 52 697 3378";
 export const PHONE_TEL = "tel:+971526973378";
 export const WA = "https://wa.me/971526973378";
+export const IG = "https://www.instagram.com/official_sfm_travel/";
+export const IG_USER = "@official_sfm_travel";
 
 // ---- Photos (files in public/images). [file, background-position] ----
 // Photos in images/uae/ come from Wikimedia Commons; their authors and licences are in LOCATIONS (uae.jsx)

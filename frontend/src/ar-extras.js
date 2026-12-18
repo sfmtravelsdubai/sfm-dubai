@@ -9,6 +9,8 @@ export default {
   "Next": "التالي",
   "Back to top": "العودة للأعلى",
   "Chat on WhatsApp": "تحدث عبر واتساب",
+  "Instagram": "إنستغرام",
+  "Follow us on Instagram": "تابعنا على إنستغرام",
   "Burj Khalifa": "برج خليفة",
   "Desert Safari": "سفاري الصحراء",
   "Dhow Cruise": "رحلة الداو",

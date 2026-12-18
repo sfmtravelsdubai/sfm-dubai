@@ -12,7 +12,7 @@ import AdminPage from "./admin.jsx";
 import { FloatingActions, IndiaBanner, ScrollProgress, useReveal } from "./motion.jsx";
 import { UaeMap } from "./uae.jsx";
 import { Experiences, Places, Seasons, PlanTrip, PhotoCredits, Spotlight } from "./discover.jsx";
-import { WEBSITE, PHONE, PHONE_TEL, WA, HERO, HERO_LABELS, PKG_IMG, CHIPS, NIGHTS, COMPANY, LICENSE, money } from "./data.js";
+import { WEBSITE, PHONE, PHONE_TEL, WA, IG, IG_USER, HERO, HERO_LABELS, PKG_IMG, CHIPS, NIGHTS, COMPANY, LICENSE, money } from "./data.js";
 import { ThemeToggle } from "./theme.jsx";
 import "./styles.css";
 
@@ -216,7 +216,10 @@ function Footer() {
         <div><h4>{t("Explore")}</h4><a href="/#things">{t("Things to do")}</a><a href="/#packages">{t("Packages")}</a><a href="/#map">{t("Emirates")}</a><a href="/#places">{t("Places")}</a><a href="/#care">{t("Trip support")}</a><a href="/#hotels">{t("Hotels")}</a>{REVIEWS.length > 0 && <a href="/#reviews">{t("Reviews")}</a>}<a href="/#faq">{t("FAQ")}</a></div>
         <div><h4>{t("Services")}</h4><a href="/#plan">{t("Hotels")}</a><a href="/#plan">{t("Tours")}</a><a href="/#plan">{t("Transfers")}</a></div>
         <div><h4>{t("Contact")}</h4><a href={PHONE_TEL} dir="ltr" style={{ unicodeBidi: "isolate" }}>{PHONE}</a>
-          <a href={WA} target="_blank" rel="noreferrer">{t("WhatsApp")}</a>
+          <span className="social">
+            <a href={WA} target="_blank" rel="noreferrer" aria-label={t("Chat on WhatsApp")} title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path transform="translate(7.4 7.4) scale(.4)" vectorEffect="non-scaling-stroke" strokeWidth="1.6" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></a>
+            <a href={IG} target="_blank" rel="noreferrer" aria-label={t("Follow us on Instagram")} title={IG_USER}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg></a>
+          </span>
           <a href={WEBSITE} target="_blank" rel="noreferrer">www.sfmtravels.co.in</a>
           <a href="/#admin">{t("Admin login")}</a></div>
       </div>

@@ -509,17 +509,17 @@ section.india{padding:20px 0 64px}
 .places span:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
 @media(max-width:560px){.india-card{padding:40px 22px}}
 
-/* floating WhatsApp + back to top */
+/* floating Instagram + WhatsApp + back to top */
 .fab-wrap{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fab{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:99px;font:700 15px/1 inherit;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s,opacity .3s}
 .fab svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .fab:hover{transform:translateY(-3px)}
-.fab-wa{position:relative;background:#1fae5b;padding:13px 20px 13px 14px;text-decoration:none}
+.fab-wa{position:relative;background:#1fae5b;padding:14px;text-decoration:none}
 .fab-wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(31,174,91,.6);animation:pulse 2.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 16px rgba(31,174,91,0)}100%{box-shadow:0 0 0 0 rgba(31,174,91,0)}}
+.fab-ig{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);padding:14px;text-decoration:none}
 .fab-top{width:46px;height:46px;justify-content:center;padding:0;background:var(--night);opacity:0;transform:translateY(12px);pointer-events:none}
 .fab-top.show{opacity:1;transform:none;pointer-events:auto}
-@media(max-width:560px){.fab-wa span{display:none}.fab-wa{padding:14px}}
 
 @media(prefers-reduced-motion:reduce){
  .marquee .track,.fab-wa::before,.pkg.skel{animation:none}
@@ -595,6 +595,10 @@ section .head h2::after{display:none}
 .plan{background:var(--night)}
 footer{background:var(--night-2)}
 footer a:hover{color:#fff}
+footer .social{display:flex;justify-content:center;gap:12px;margin:8px 0}
+footer .social a{display:inline-flex;margin:0;width:38px;height:38px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line-dark);transition:background .2s,color .2s}
+footer .social a:hover{background:rgba(255,255,255,.1)}
+footer .social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* India banner: solid, no gradient or decorative rings */
 .india-card{border-radius:16px;background:var(--green-ink)}
@@ -843,3 +847,22 @@ html[dir=rtl] .pin text{font-family:Cairo,Inter,sans-serif}
 .pw input::-ms-reveal{display:none} /* Edge draws its own eye */
 .pw button{position:absolute;inset-block:0;inset-inline-end:0;width:44px;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
 .pw button:hover{color:var(--ink)}
+
+/* ================= phones ================= */
+@media(max-width:560px){
+ /* floating buttons: smaller so they cover less of the page */
+ .fab-wrap{inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:8px}
+ .fab-ig,.fab-wa{padding:11px}
+ .fab svg{width:22px;height:22px}
+ .fab-top{width:44px;height:44px}
+ /* hero: two equal full-width buttons */
+ .hero-cta{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
+ .hero-cta .btn{text-align:center;justify-content:center}
+ /* footer: brand on top, Explore + Services side by side, Contact below */
+ footer .cols{grid-template-columns:1fr 1fr;gap:26px 16px}
+ footer .cols>div:first-child,footer .cols>div:last-child{grid-column:1/-1}
+ footer a{padding:4px 0;margin:2px 0}
+ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+ /* stop phones zooming in when a form field is tapped */
+ select,input,textarea{font-size:16px}
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "./i18n.js";
-import { WA, WEBSITE } from "./data.js";
+import { WA, IG, WEBSITE } from "./data.js";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -45,7 +45,7 @@ export function ScrollProgress() {
   return <div className="progress" aria-hidden="true"><i ref={ref} /></div>;
 }
 
-/* ---- floating WhatsApp + back to top ---- */
+/* ---- floating Instagram + WhatsApp + back to top ---- */
 export function FloatingActions() {
   const t = useT();
   const [top, setTop] = useState(false);
@@ -62,9 +62,11 @@ export function FloatingActions() {
         onClick={() => window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" })}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
       </button>
+      <a className="fab fab-ig" href={IG} target="_blank" rel="noreferrer" aria-label={t("Follow us on Instagram")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+      </a>
       <a className="fab fab-wa" href={href} target="_blank" rel="noreferrer" aria-label={t("Chat on WhatsApp")}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
-        <span>{t("WhatsApp")}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path transform="translate(7.4 7.4) scale(.4)" vectorEffect="non-scaling-stroke" strokeWidth="1.6" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
       </a>
     </div>
   );
