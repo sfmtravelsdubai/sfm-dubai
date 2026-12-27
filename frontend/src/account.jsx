@@ -19,7 +19,7 @@ function Modal({ title, onClose, children, logo }) {
     <div className="modal-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={"modal" + (logo ? " has-logo" : "")} role="dialog" aria-modal="true" aria-label={title}>
         <button type="button" className="modal-x" aria-label={t("Close")} onClick={onClose}>×</button>
-        {logo && <img className="auth-logo" src="/images/logo.jpg" alt="SFM Travels" />}
+        {logo && <img className="auth-logo" src="/images/logo-sm.jpg" alt="SFM Travels" />}
         <h2>{title}</h2>
         {children}
       </div>

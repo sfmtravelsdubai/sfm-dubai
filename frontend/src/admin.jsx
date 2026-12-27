@@ -111,7 +111,7 @@ export default function AdminPage() {
     return (
       <section className="acct"><div className="wrap">
         <div className="acct-card center">
-          <img className="auth-logo" src="/images/logo.jpg" alt="SFM Travels" />
+          <img className="auth-logo" src="/images/logo-sm.jpg" alt="SFM Travels" />
           <h2>Admin sign in</h2>
           <form className="authform" onSubmit={login}>
             <div><label htmlFor="adm">Admin token</label><PasswordInput id="adm" name="token" required autoComplete="current-password" autoFocus /></div>

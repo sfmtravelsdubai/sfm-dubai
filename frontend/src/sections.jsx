@@ -19,6 +19,17 @@ function Head({ title, sub }) {
   return <div className="head"><div><h2>{t(title)}</h2>{sub && <p>{t(sub)}</p>}</div></div>;
 }
 
+/* Slim bar under the hero: four of the promises explained further down in Trip support */
+export function PromiseBar() {
+  const t = useT();
+  return (
+    <div className="promise"><ul className="wrap">
+      {["chat", "car", "clock", "shield"].map((k) => CARE.find((c) => c[0] === k)).filter(Boolean)
+        .map(([icon, h]) => <li key={h}><Icon name={icon} />{t(h)}</li>)}
+    </ul></div>
+  );
+}
+
 export function ConciergeCare() {
   const t = useT();
   return (

@@ -3,7 +3,7 @@ import AR from "./ar.js";
 import AR2 from "./ar-account.js";
 import AR3 from "./ar-extras.js";
 import AR4 from "./ar-uae.js";
-import { ConciergeCare, PartnerHotels, Reviews, Faq } from "./sections.jsx";
+import { ConciergeCare, PromiseBar, PartnerHotels, Reviews, Faq } from "./sections.jsx";
 import { REVIEWS } from "./extras.js";
 import { Ctx, LangCtx, useT } from "./i18n.js";
 import { AuthProvider, useAuth } from "./auth.jsx";
@@ -15,6 +15,7 @@ import { Experiences, Places, Seasons, PlanTrip, PhotoCredits, Spotlight } from 
 import { WEBSITE, PHONE, PHONE_TEL, WA, IG, IG_USER, HERO, HERO_LABELS, PKG_IMG, CHIPS, NIGHTS, COMPANY, LICENSE, money } from "./data.js";
 import { ThemeToggle } from "./theme.jsx";
 import "./styles.css";
+import "./premium.css";
 
 // A block with a background photo (src may be missing -> plain colour)
 function Photo({ src, pos, as: Tag = "div", style, ...rest }) {
@@ -40,7 +41,7 @@ function Nav({ lang, setLang, forceSolid }) {
   return (
     <header className={"nav" + (solid || open || forceSolid ? " solid" : "")}>
       <div className="wrap">
-        <a className="logo" href="/#top"><img src="/images/logo.jpg" alt="" />SFM <span>Travels</span></a>
+        <a className="logo" href="/#top"><img src="/images/logo-sm.jpg" alt="" width="46" height="46" />SFM <span>Travels</span></a>
         <nav className={"links" + (open ? " open" : "")} aria-label="Main">
           {links.map(([id, l]) => <a key={id} href={"/#" + id} className={active === id ? "active" : ""} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>{t(l)}</a>)}
         </nav>
@@ -122,10 +123,11 @@ function Packages({ f, setF, pickPackage, onBook }) {
           const [src, pos] = PKG_IMG[p.img] || [];
           return (
             <article className="pkg" key={p.id}>
-              <Photo className="pic" src={src} pos={pos}>{t(p.tag)}<i>{t(`${p.nights} nights`)}</i></Photo>
-              <div className="body"><h3>{t(p.name)}</h3><p>{t(p.desc)}</p>
-                {p.price_from > 0 && <p className="price">{t("From")} <b>{t("AED")} {money(p.price_from)}</b> / {t("person")}</p>}
-                <div className="foot"><button type="button" className="btn sm" onClick={() => onBook(p)}>{t("Book now")}</button></div></div>
+              <Photo className="pic" src={src} pos={pos}><i>{t(`${p.nights} nights`)}</i></Photo>
+              <div className="body"><small className="pkg-tag">{t(p.tag)}</small><h3>{t(p.name)}</h3><p>{t(p.desc)}</p>
+                <div className="foot">
+                  {p.price_from > 0 && <p className="price">{t("From")} <b>{t("AED")} {money(p.price_from)}</b> / {t("person")}</p>}
+                  <button type="button" className="btn sm" onClick={() => onBook(p)}>{t("Book now")}</button></div></div>
             </article>
           );
         })}
@@ -212,7 +214,7 @@ function Footer() {
   return (
     <footer><div className="wrap">
       <div className="cols">
-        <div><img className="flogo" src="/images/logo.jpg" alt="SFM Travels" /><h4>SFM Travels</h4>{t("Holiday packages and tours across the UAE.")}</div>
+        <div><img className="flogo" src="/images/logo-sm.jpg" alt="SFM Travels" /><h4>SFM Travels</h4>{t("Holiday packages and tours across the UAE.")}</div>
         <div><h4>{t("Explore")}</h4><a href="/#things">{t("Things to do")}</a><a href="/#packages">{t("Packages")}</a><a href="/#map">{t("Emirates")}</a><a href="/#places">{t("Places")}</a><a href="/#care">{t("Trip support")}</a><a href="/#hotels">{t("Hotels")}</a>{REVIEWS.length > 0 && <a href="/#reviews">{t("Reviews")}</a>}<a href="/#faq">{t("FAQ")}</a></div>
         <div><h4>{t("Services")}</h4><a href="/#plan">{t("Hotels")}</a><a href="/#plan">{t("Tours")}</a><a href="/#plan">{t("Transfers")}</a></div>
         <div><h4>{t("Contact")}</h4><a href={PHONE_TEL} dir="ltr" style={{ unicodeBidi: "isolate" }}>{PHONE}</a>
@@ -279,6 +281,7 @@ function Site({ lang, setLang }) {
       ) : (
         <main>
           <Hero />
+          <PromiseBar />
           <UaeMap />
           <Experiences f={f} setF={setF} />
           <Spotlight img="/images/uae/liwa.jpg" place="Liwa, Abu Dhabi" title="Sleep on the edge of the Empty Quarter"

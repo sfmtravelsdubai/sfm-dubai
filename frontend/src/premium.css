@@ -1,0 +1,275 @@
+/* ================= Premium theme: the navy and gold of the SFM seal =================
+   Loaded after styles.css and refines it. To go back to the old look, remove its import in App.jsx.
+   --cta is the main button colour: navy on light pages, gold on photos, on navy blocks and in dark mode. */
+:root{
+  --ink:#0e1a33;--muted:#55607a;--bg:#fff;--card:#fff;--soft:#f3f5fa;--line:#dfe4ee;
+  --green:#1f479c;--green-ink:#15357a;--green-soft:#e6ecf9;
+  --night:#0a1a3c;--night-2:#061129;--line-dark:#22355f;--radius:6px;
+  --au:#d3ab55;--au-hi:#e4c47c;--au-ink:#86651c;
+  --cta:#12295c;--cta-hi:#1f479c;--cta-ink:#fff;
+  --display:Marcellus,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="dark"]{
+  --ink:#eef1f8;--muted:#a4afc6;--bg:#081226;--card:#0f1d3a;--soft:#0b1830;--line:#22335a;
+  --green:#a3bdf2;--green-ink:#c4d5f8;--green-soft:#1a2f5e;--au-ink:#d9b76c;
+  --cta:var(--au);--cta-hi:var(--au-hi);--cta-ink:#0a1a3c}
+.hero,.spot,.nf,.plan,.india-card,header.nav,#care{--cta:var(--au);--cta-hi:var(--au-hi);--cta-ink:#0a1a3c}
+:root:not([data-theme="dark"]) .plan form{--cta:#12295c;--cta-hi:#1f479c;--cta-ink:#fff}
+
+/* ---- type ---- */
+body{font-size:16.5px;line-height:1.65;letter-spacing:0}
+h1,h2,.pkg h3,.uae-body h3,.hotel h3,.modal h2,.logo,.bento span,.pkg .body p.price b,.estimate b,.stat b{
+  font-family:var(--display);font-weight:400;letter-spacing:0;font-synthesis:none}
+html[dir=rtl] :is(h1,h2,.pkg h3,.uae-body h3,.hotel h3,.modal h2,.logo,.bento span,.pkg .body p.price b,.estimate b){
+  font-family:"El Messiri",Cairo,sans-serif;font-weight:600}
+.bento small{font-family:Inter,system-ui,sans-serif}
+html[dir=rtl] .bento small{font-family:Cairo,sans-serif}
+h1,h2,.pkg h3{text-wrap:balance}
+.head p,.hero p,.spot p{text-wrap:pretty}
+::selection{background:var(--au);color:#0a1a3c}
+:focus-visible{outline-color:var(--au)}
+
+/* ---- buttons ---- */
+.btn{background:var(--cta);color:var(--cta-ink);border-radius:4px;padding:12px 24px;box-shadow:none;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--cta-hi);color:var(--cta-ink);box-shadow:none}
+.btn:active{transform:translateY(1px)}
+.btn.sm{padding:9px 18px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{background:var(--soft);border-color:var(--ink);color:var(--ink)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn.ghost:hover{background:#fff;border-color:#fff;color:#0a1a3c}
+.btn.wa,.btn.wa:hover{color:#08311a}
+
+/* ---- navbar ---- */
+header.nav .wrap{height:76px}
+header.nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -50px;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(6,17,41,.6),rgba(6,17,41,0))}
+.logo{font-size:23px;font-weight:400}
+.logo img{height:46px;width:46px;border-radius:50%}
+.logo span,header.nav:not(.solid) .logo span{color:inherit}
+.links a::after{background:var(--au)!important;height:2px!important;bottom:-8px!important}
+.links a.active,.links a:hover{color:var(--ink)}
+/* only the language you can switch to */
+.nav .lb{border-color:transparent;padding:4px 8px;font-size:15px}
+.nav .lb:hover{border-color:currentColor}
+.nav .lb[aria-pressed="true"]{display:none}
+.acc-btn{border-radius:4px;border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.acc-menu{border-radius:var(--radius)}
+.progress i{background:var(--au)}
+
+/* ---- hero ---- */
+.hero h1{font-size:clamp(44px,7.4vw,104px);line-height:1.02;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin-top:22px;opacity:1}
+.hero:after{background:linear-gradient(rgba(6,17,41,.22),rgba(6,17,41,.42) 45%,rgba(6,17,41,.82))}
+.hero-cta .btn{padding:15px 32px}
+.strip button i::after{background:var(--au)}
+.strip button{color:rgba(255,255,255,.8)}
+
+/* promise bar under the hero */
+.promise{background:var(--night);color:#fff}
+.promise ul{list-style:none;margin:0 auto;padding-block:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.promise li{display:flex;align-items:center;justify-content:center;gap:12px;padding:26px 14px;font-size:15px;font-weight:500;line-height:1.35}
+.promise li+li{border-inline-start:1px solid var(--line-dark)}
+.promise svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--au);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- sections ---- */
+section{padding:112px 0}
+.head{margin-bottom:52px}
+.head h2{font-size:clamp(34px,4.4vw,56px);line-height:1.1}
+.head p{font-size:17px;margin-top:18px;max-width:600px}
+section .head h2::after,section .head.in h2::after{background:var(--au);width:56px;height:2px;margin-top:20px}
+
+/* map */
+.uae-left,.uae-card{border-radius:var(--radius)}
+.uae-left{padding:26px}
+.uae-map .em{stroke:color-mix(in srgb,var(--green) 55%,var(--card));stroke-width:1}
+.uae-map .em.on{fill:color-mix(in srgb,var(--au) 30%,var(--card))}
+.pin circle{stroke:var(--green)}
+.pin.on circle,.pin:hover circle{fill:var(--green)}
+.pin.on text{fill:var(--ink)}.pin.on line{stroke:var(--green)}
+.uae-list button{border-radius:4px}
+.uae-list button[aria-selected="true"]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)!important}
+.uae-body{padding:28px 30px 30px}
+.uae-body small{color:var(--au-ink);font-size:14px}
+.uae-body h3{font-size:34px;margin:4px 0 10px}
+.seg,.seg button{border-radius:4px}
+
+/* things to do */
+.xp,.seasons article{text-align:start}
+.xp img{aspect-ratio:3/4.2}
+.xp h3{font-size:18px;font-weight:600;margin-top:18px}
+.xp:hover h3{color:var(--au-ink)}
+.rail-btns{margin-top:32px}
+.rail-btns button{width:48px;height:48px;background:transparent}
+.rail-btns button:hover:not(:disabled){background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+
+/* photo bands */
+.spot{min-height:86vh;box-shadow:none;background:linear-gradient(rgba(6,17,41,.45),rgba(6,17,41,.62)),var(--img) center/cover no-repeat,var(--night)}
+@media (min-width:901px) and (hover:hover){.spot{background-attachment:scroll,fixed,scroll}}
+.spot .wrap{max-width:860px}
+.spot small{text-transform:none;letter-spacing:0;font-size:16px;color:var(--au-hi);opacity:1}
+.spot h2{font-size:clamp(38px,5.6vw,76px);line-height:1.06;letter-spacing:0;margin-bottom:22px}
+.spot .btn{padding:15px 32px}
+
+/* packages */
+.chips{margin-bottom:40px;gap:8px}
+.chips button{border-radius:4px;min-height:44px;padding:8px 20px;background:transparent}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+.grid{gap:28px}
+.pkg{box-shadow:none;transition:box-shadow .4s,border-color .4s}
+.pkg:hover{box-shadow:0 24px 48px -16px rgba(10,26,60,.28);border-color:transparent}
+.pkg .pic{height:auto;aspect-ratio:4/3}
+.pkg .pic::before{box-shadow:none}
+.pkg .pic i,html[dir=rtl] .pkg .pic i{top:auto;bottom:14px;left:auto;right:auto;inset-inline-start:14px;transform:none;
+  background:#fff;color:#0e1a33;border-radius:3px;padding:4px 12px;font-size:14px;font-weight:600;text-shadow:none}
+.pkg .body{text-align:start;align-items:stretch;padding:24px 26px 26px;gap:8px}
+.pkg-tag{color:var(--au-ink);font-size:14px;font-weight:600}
+.pkg h3{font-size:26px;line-height:1.15}
+.pkg .body>p{font-size:15.5px;margin-bottom:14px}
+.pkg .foot{justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.pkg .body p.price{font-size:14px;line-height:1.3}
+.pkg .body p.price b{display:block;font-size:25px;line-height:1.2;white-space:nowrap}
+.pkg .foot .btn.sm{padding:11px 20px;flex:none}
+
+/* places */
+.bento{grid-auto-rows:250px;gap:12px}
+.bento a::after,.bento a:hover::after{background:linear-gradient(rgba(6,17,41,0) 40%,rgba(6,17,41,.82))}
+.bento span{text-align:start;font-size:21px;line-height:1.2;text-shadow:none;padding:20px}
+.bento li:first-child span{font-size:40px;padding:30px}
+.bento small{font-size:14px;color:var(--au-hi);opacity:1;margin-bottom:4px}
+
+/* seasons */
+.seasons article{border:0;background:transparent;box-shadow:none;border-radius:0}
+.seasons img{aspect-ratio:4/3;border-radius:var(--radius)}
+.seasons h3{font-size:18px;font-weight:600;margin:20px 0 6px}
+.seasons p{margin:0;font-size:15.5px}
+
+/* trip support: navy block */
+#care{background:var(--night);color:#fff}
+#care .head p{color:#b9c5de}
+.care{gap:0;border-top:1px solid var(--line-dark);border-inline-start:1px solid var(--line-dark)}
+.care>div,.care>div:hover{background:transparent;border:solid var(--line-dark);border-width:0 0 1px;border-inline-end-width:1px;border-radius:0;box-shadow:none;padding:38px 34px}
+.care svg{width:34px;height:34px;stroke:var(--au);stroke-width:1.4;margin-bottom:20px}
+.care h3{font-size:18px;font-weight:600}
+.care p{color:#b9c5de;font-size:15.5px}
+.cta-row{margin-top:44px}
+
+/* hotels */
+.hotels{gap:20px}
+.hotel{padding:30px 26px;box-shadow:none;border-top:2px solid var(--au)}
+.hotel:hover{box-shadow:0 20px 40px -18px rgba(10,26,60,.28)}
+.hotel h3{font-size:25px;line-height:1.15;margin:14px 0 4px}
+.hotel small{color:var(--au-ink);font-weight:500}
+.stars{color:var(--au)}
+
+/* tips + questions */
+#tips{background:var(--soft)}
+.tips{gap:52px 56px}
+.tips li{border:0;padding:0}
+.tips svg{stroke:var(--au-ink);stroke-width:1.2;width:42px;height:42px;margin-bottom:16px}
+.tips h3{font-size:18px;font-weight:600}
+.faq{border-top:1px solid var(--line)}
+.faq details,.faq details[open],.faq details:hover{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;padding:0 4px;margin:0}
+.faq summary{padding:24px 0;font-size:18px;font-weight:500}
+.faq details[open] summary{color:var(--ink)}
+.faq summary:hover{color:var(--green)}
+.faq summary::after,.faq details[open] summary::after{font-weight:300;font-size:30px;color:var(--au-ink)}
+.faq details p{padding-bottom:26px;max-width:680px}
+.review{box-shadow:none;padding:32px}
+.review blockquote{font-size:17px}
+
+/* India banner */
+section.india{padding:0 0 112px}
+.india-card,:root[data-theme="dark"] .india-card{border-radius:var(--radius);padding:76px 40px;background:var(--night)}
+.india-card::before{display:block;width:auto;height:auto;inset:14px;border-radius:3px;border:1px solid color-mix(in srgb,var(--au) 55%,transparent)}
+.india-card h2{font-size:clamp(34px,4.4vw,54px)}
+.india-card .eyebrow{color:var(--au-hi);font-size:15px;font-weight:500}
+.places span{border:0;background:none;padding:0 8px;font-weight:500;font-size:16px}
+.places span:hover{background:none;transform:none}
+.india-card .btn,:root[data-theme="dark"] .india-card .btn{background:var(--cta);color:var(--cta-ink)}
+.india-card .btn:hover{background:var(--cta-hi)}
+
+/* contact */
+.plan .cols{gap:72px}
+.plan .cols>div:first-child{text-align:start}
+.plan h2{font-size:clamp(36px,4.6vw,60px);line-height:1.08;margin-bottom:22px}
+.plan .cols>div:first-child p{color:#c8d2e8;font-size:17px;margin-bottom:22px}
+.plan form{border-radius:var(--radius);padding:38px;gap:18px}
+select,input,textarea{border-radius:4px;padding:12px 13px}
+form label{display:inline-block;margin-bottom:5px}
+.plan form .btn{padding:15px}
+
+/* footer */
+footer{padding-top:76px;color:#b4c0da}
+footer .cols{text-align:start;grid-template-columns:1.7fr 1fr 1fr 1.2fr;gap:44px}
+.flogo{width:112px;height:112px;border-radius:50%;margin:0 0 18px}
+footer h4{font-size:16px;font-weight:600;margin-bottom:14px}
+footer .social{justify-content:flex-start;margin:12px 0}
+footer .social a{border-radius:50%;width:42px;height:42px}
+footer .social a:hover{background:var(--au);border-color:var(--au);color:#0a1a3c}
+footer .copy{margin-top:52px;padding-top:26px}
+
+/* floating buttons, dialogs, account */
+.fab{border-radius:50%}
+.fab-ig{background:#0a1a3c;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.25)}
+.fab-top{background:var(--card);box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(0,0,0,.15)}
+.fab-top svg{stroke:var(--ink)}
+.modal-bg{background:rgba(6,17,41,.72)}
+.modal{border-radius:var(--radius);padding:36px 34px 32px;border-top:3px solid var(--au)}
+.modal h2{font-size:32px;line-height:1.15}
+.auth-logo{border-radius:50%;box-shadow:none}
+.acct{padding-top:124px}
+.acct-head h2{font-size:clamp(34px,4vw,48px)}
+.linkbtn,.link{color:var(--green)}
+
+/* ---- laptops ---- */
+@media(max-width:1100px){
+  .grid{grid-template-columns:1fr 1fr}
+  .bento{grid-auto-rows:210px}
+  .hotels{grid-template-columns:1fr 1fr}
+}
+/* ---- tablets ---- */
+@media(max-width:900px){
+  section{padding:76px 0}
+  section.india{padding-bottom:76px}
+  header.nav .wrap{height:66px}
+  .logo{font-size:20px}.logo img{width:38px;height:38px}
+  .promise ul{grid-template-columns:1fr 1fr;padding-block:10px}
+  .promise li{justify-content:flex-start;padding:14px 8px;font-size:14.5px}
+  .promise li+li{border:0}
+  .head{margin-bottom:38px}
+  .plan .cols{gap:40px}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .acct{padding-top:104px}
+}
+/* ---- phones ---- */
+@media(max-width:560px){
+  section{padding:64px 0}
+  section.india{padding-bottom:64px}
+  .grid,.hotels{grid-template-columns:1fr}
+  .promise li{font-size:14px;gap:10px;align-items:flex-start}
+  /* filters swipe sideways instead of stacking */
+  .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;margin-bottom:28px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none}
+  .bento{grid-auto-rows:170px;gap:8px}
+  .bento span{font-size:17px;padding:14px}
+  .bento li:first-child span{font-size:28px;padding:20px}
+  .care>div,.care>div:hover{padding:28px 24px}
+  .tips{gap:38px}
+  .faq summary{font-size:17px;padding:20px 0}
+  .plan form{padding:26px 20px}
+  .india-card,:root[data-theme="dark"] .india-card{padding:56px 30px}
+  .modal{padding:30px 22px 26px}
+}
+
+/* ---- small fixes ---- */
+.logo{direction:ltr} /* the name always reads "SFM Travels", also on the Arabic page */
+:root[data-theme="dark"] .uae-map .em.on{fill:#2b4685}
+.bento a::after,.bento a:hover::after{background:linear-gradient(rgba(6,17,41,0) 25%,rgba(6,17,41,.62) 62%,rgba(6,17,41,.9))}
+.head p{text-wrap:balance}
+/* numbers use the body font: the display font's zero looks like the letter O */
+.pkg .body p.price b,.estimate b,.stat b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+.pkg .body p.price b{font-size:22px}
+.pkg .body p.price{font-weight:400}
+html{scroll-padding-top:76px}

@@ -12,7 +12,7 @@ export const IG_USER = "@official_sfm_travel";
 const BA = "/images/burj-al-arab.jpg", AT = "/images/atlantis.jpg", BK = "/images/burj-khalifa.jpg";
 const DS = "/images/desert-safari.jpg", AD = "/images/abu-dhabi.jpg";
 const U = (n) => `/images/uae/${n}.jpg`;
-export const HERO = [[BK, "center"], [AD, "center"], [U("grand-mosque"), "center"], [DS, "center"], [U("ras-al-khaimah"), "center 60%"]];
+export const HERO = [[U("dubai-skyline"), "center"], [AD, "center"], [U("grand-mosque"), "center"], [DS, "center"], [U("ras-al-khaimah"), "center 60%"]];
 // small label shown on the hero for each slide (same order as HERO)
 export const HERO_LABELS = ["Dubai", "Abu Dhabi", "Sheikh Zayed Grand Mosque", "Desert", "Ras Al Khaimah"];
 // "Things to do" row of tall cards: [title, one line, photo, position, package filter]
