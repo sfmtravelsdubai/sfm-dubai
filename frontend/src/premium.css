@@ -7,7 +7,7 @@
   --night:#0a1a3c;--night-2:#061129;--line-dark:#22355f;--radius:6px;
   --au:#d3ab55;--au-hi:#e4c47c;--au-ink:#86651c;
   --cta:#12295c;--cta-hi:#1f479c;--cta-ink:#fff;
-  --display:Marcellus,"Times New Roman",serif;--ease:cubic-bezier(.2,.7,.2,1)}
+  --display:Inter,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme="dark"]{
   --ink:#eef1f8;--muted:#a4afc6;--bg:#081226;--card:#0f1d3a;--soft:#0b1830;--line:#22335a;
   --green:#a3bdf2;--green-ink:#c4d5f8;--green-soft:#1a2f5e;--au-ink:#d9b76c;
@@ -18,9 +18,9 @@
 /* ---- type ---- */
 body{font-size:16.5px;line-height:1.65;letter-spacing:0}
 h1,h2,.pkg h3,.uae-body h3,.hotel h3,.modal h2,.logo,.bento span,.pkg .body p.price b,.estimate b,.stat b{
-  font-family:var(--display);font-weight:400;letter-spacing:0;font-synthesis:none}
+  font-family:var(--display);font-weight:600;letter-spacing:-.02em}
 html[dir=rtl] :is(h1,h2,.pkg h3,.uae-body h3,.hotel h3,.modal h2,.logo,.bento span,.pkg .body p.price b,.estimate b){
-  font-family:"El Messiri",Cairo,sans-serif;font-weight:600}
+  font-family:Cairo,sans-serif;font-weight:600;letter-spacing:0}
 .bento small{font-family:Inter,system-ui,sans-serif}
 html[dir=rtl] .bento small{font-family:Cairo,sans-serif}
 h1,h2,.pkg h3{text-wrap:balance}
@@ -43,7 +43,7 @@ h1,h2,.pkg h3{text-wrap:balance}
 header.nav .wrap{height:76px}
 header.nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -50px;z-index:-1;pointer-events:none;
   background:linear-gradient(rgba(6,17,41,.6),rgba(6,17,41,0))}
-.logo{font-size:23px;font-weight:400}
+.logo{font-size:21px;font-weight:600}
 .logo img{height:46px;width:46px;border-radius:50%}
 .logo span,header.nav:not(.solid) .logo span{color:inherit}
 .links a::after{background:var(--au)!important;height:2px!important;bottom:-8px!important}
@@ -57,7 +57,7 @@ header.nav:not(.solid)::before{content:"";position:absolute;inset:0 0 -50px;z-in
 .progress i{background:var(--au)}
 
 /* ---- hero ---- */
-.hero h1{font-size:clamp(44px,7.4vw,104px);line-height:1.02;letter-spacing:-.01em}
+.hero h1{font-size:clamp(38px,6.4vw,88px);line-height:1.05;letter-spacing:-.025em}
 .hero p{font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin-top:22px;opacity:1}
 .hero:after{background:linear-gradient(rgba(6,17,41,.22),rgba(6,17,41,.42) 45%,rgba(6,17,41,.82))}
 .hero-cta .btn{padding:15px 32px}
@@ -268,7 +268,6 @@ footer .copy{margin-top:52px;padding-top:26px}
 :root[data-theme="dark"] .uae-map .em.on{fill:#2b4685}
 .bento a::after,.bento a:hover::after{background:linear-gradient(rgba(6,17,41,0) 25%,rgba(6,17,41,.62) 62%,rgba(6,17,41,.9))}
 .head p{text-wrap:balance}
-/* numbers use the body font: the display font's zero looks like the letter O */
 .pkg .body p.price b,.estimate b,.stat b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
 .pkg .body p.price b{font-size:22px}
 .pkg .body p.price{font-weight:400}
